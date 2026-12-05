@@ -346,8 +346,9 @@ void TestBlockchainGenerator::addTx(const CryptoNote::Transaction& tx) {
   Crypto::Hash txHash = getObjectHash(tx);
   m_txs[txHash] = tx;
   auto& globalIndexes = transactionGlobalOuts[txHash];
-  for (uint16_t outIndex = 0; outIndex < tx.outputs.size(); ++outIndex) {
-    const auto& out = tx.outputs[outIndex];
+  for (size_t i = 0; i < tx.outputs.size(); ++i) {
+    const auto outIndex = static_cast<uint16_t>(i);
+    const auto& out = tx.outputs[i];
     if (out.target.type() == typeid(KeyOutput)) {
       auto& keyOutsContainer = keyOutsIndex[out.amount];
       globalIndexes.push_back(static_cast<uint32_t>(keyOutsContainer.size()));
